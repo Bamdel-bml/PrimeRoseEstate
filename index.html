@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primerose Estate · Ibeju-Lekki, Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12214a; --cream:#f8f3ea; --butter:#fff6dc; --gold:#b8893a;
+  --blue:#2f5de0; --white:#fffdf8;
+  /* Swap these with your own image paths, e.g. url("images/hero.jpg") */
+  --hero-img:url("hero.jpg.jpg");
+  --about-img:url("whyus.jpg.jpg");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--cream);color:var(--navy);line-height:1.5}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* ---------- Nav ---------- */
+header{position:sticky;top:0;z-index:50;background:var(--cream)}
+nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.04em;color:var(--gold)}
+.logo b{width:30px;height:30px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.logo span{color:var(--navy)}
+.logo-img{height:34px;width:auto;display:block}
+nav ul{display:flex;gap:28px;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:12px;font-weight:500;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:500;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-line{border-color:#fff;color:#fff;font-size:22px;padding:14px 48px;border-radius:4px}
+.btn-blue{background:var(--blue);color:#fff;font-size:28px;padding:16px 36px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--hero-img) center/cover;color:#fff;padding:60px 0 70px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(10,30,10,.35)}
+.hero .wrap{position:relative}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(40px,6vw,72px);line-height:1.2;max-width:780px;font-weight:700}
+.hero p{font-size:18px;font-weight:500;max-width:380px;margin:44px 0 20px}
+.hero .actions{display:flex;gap:24px;flex-wrap:wrap}
+.hero .place{font-size:clamp(20px,2.6vw,28px);margin-top:44px;letter-spacing:.02em}
+
+/* ---------- About ---------- */
+.about{padding:50px 0 90px}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about h3{font-weight:400;font-size:30px}
+.about h2{font-size:clamp(36px,5vw,48px);margin:20px 0 70px}
+.about .lead{font-size:20px;line-height:1.75;max-width:440px;margin-bottom:50px}
+.timeline>div{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid var(--navy)}
+.timeline>div:last-child{border:0}
+.timeline h4{font-weight:400;font-size:32px;margin-bottom:6px}
+.timeline p{margin:6px 0;font-size:17px}
+
+/* ---------- Why ---------- */
+.why{padding:30px 0 110px}
+.why h2,.where h2{font-size:clamp(36px,6vw,64px);margin-bottom:56px}
+.why .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:stretch}
+.photo{background:var(--about-img) center/cover;border-radius:4px;min-height:420px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--white);border-radius:22px;padding:22px}
+.card i{display:grid;place-items:center;width:62px;height:62px;border-radius:12px;background:var(--navy);margin-bottom:20px}
+.card i svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h5{font-size:18px;font-weight:500;margin-bottom:18px}
+.card p{font-size:14px}
+
+/* ---------- Where ---------- */
+.where{background:var(--butter);padding:90px 0 80px;border-radius:50% 50% 0 0 / 70px 70px 0 0}
+/* stretch so the map column is exactly as tall as the text column */
+.where .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:stretch}
+.mapbox{position:relative;min-height:340px;border-radius:4px;overflow:hidden}
+.map{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.where-text{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.where h4{font-weight:400;font-size:28px;margin-bottom:14px}
+.where ul{list-style:disc;padding-left:22px;font-size:18px;margin-bottom:0}
+.where li{margin-bottom:6px}
+.where li:last-child{margin-bottom:0}
+
+/* ---------- FAQ ---------- */
+.faq{padding:90px 0 100px}
+.faq h2{font-size:clamp(36px,6vw,64px);margin-bottom:14px}
+.faq .sub{font-size:18px;max-width:560px;margin-bottom:48px}
+.faq-list{max-width:860px}
+.faq details{border-bottom:1px solid var(--navy);padding:22px 0}
+.faq details:first-child{border-top:1px solid var(--navy)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:22px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:32px;line-height:1;color:var(--gold);flex-shrink:0}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.faq details p{margin-top:14px;font-size:17px;line-height:1.7;max-width:720px}
+.faq .more{margin-top:44px;font-size:18px}
+.faq .more a{text-decoration:underline;font-weight:600}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy);color:#fff;padding:70px 0 24px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px}
+.brand{font-size:clamp(44px,6vw,72px);font-weight:700;line-height:1}
+.brand em{font-style:normal;color:var(--blue);display:block}
+.foot h6{font-size:28px;font-weight:600;margin-bottom:18px}
+.foot li{margin-bottom:12px;font-size:15px}
+.tag{font-size:20px;margin:20px 0 50px}
+.cta h3{font-size:34px;font-weight:400;margin-bottom:24px;line-height:1.25}
+.copy{text-align:center;font-size:14px;margin-top:70px}
+
+/* ---------- Float-in on scroll ---------- */
+.reveal{opacity:0;transform:translateY(48px);
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--d,0s);will-change:transform,opacity}
+.reveal.from-left{transform:translateX(-60px)}
+.reveal.from-right{transform:translateX(60px)}
+.reveal.zoom{transform:scale(.94) translateY(30px)}
+.reveal.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  nav ul{display:none}
+  .about .wrap,.why .grid,.where .grid{grid-template-columns:1fr}
+  .about h2{margin-bottom:30px}
+  .mapbox{min-height:300px}
+  .where-text{gap:32px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .cards{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+  .faq summary{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#home">
+      <img src="logo.jpg.png" alt="Primerose logo" class="logo-img">
+      <span>PRIMEROSE</span>
+    </a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#faq">FAQ</a></li>
+       <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="btn btn-navy" href="#contact">Contact us</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1 class="reveal">Your Next Investment Starts Here.</h1>
+    <p class="reveal" style="--d:.15s">Find opportunities in real estate with location, value and potential at their core.</p>
+    <div class="actions reveal" style="--d:.3s">
+     <a class="btn btn-white" href="about.html">Discover Primerose</a>
+      <a class="btn btn-line" href="#contact">Enquire</a>
+    </div>
+    <div class="place reveal" style="--d:.45s">PRIMEROSE ESTATE · IBEJU-LEKKI, LAGOS.</div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal from-left">
+      <h3>About Us</h3>
+      <h2>Who Are We</h2>
+      <p class="lead">Primerose Estate is a residential development in Ibeju-Lekki, Lagos, offering thoughtfully planned plots, modern infrastructure and opportunities for comfortable living and long-term value.</p>
+    <a class="btn btn-navy" href="about.html">Learn More →</a>
+    </div>
+    <div class="timeline">
+      <div class="reveal from-right">
+        <h4>Epe</h4>
+        <p>THEN · A quiet town known for fishing and agriculture.</p>
+        <p>TODAY · A growing hub for business and residential development.</p>
+      </div>
+      <div class="reveal from-right" style="--d:.15s">
+        <h4>Ibeju-Lekki</h4>
+        <p>THEN · Farmland and fishing communities.</p>
+        <p>TODAY · An emerging industrial and infrastructure corridor.</p>
+      </div>
+      <div class="reveal from-right" style="--d:.3s">
+        <h4>Primrose Estate</h4>
+        <p>YOUR OPPORTUNITY · Own land in a location poised for growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <h2 class="reveal">Why Primrose Estate?</h2>
+    <div class="grid">
+      <div class="photo reveal from-left" role="img" aria-label="Green meadow at Primerose Estate"></div>
+      <div class="cards">
+        <div class="card reveal" style="--d:.05s">
+          <i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i>
+          <h5>Gated Community</h5>
+          <p>Controlled entry, perimeter fencing, and round-the-clock security for lasting peace of mind.</p>
+        </div>
+        <div class="card reveal" style="--d:.2s">
+          <i><svg viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></i>
+          <h5>Treated Water</h5>
+          <p>Reliable, treated water supply piped directly to plots for everyday comfort.</p>
+        </div>
+        <div class="card reveal" style="--d:.35s">
+          <i><svg viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 7-10h-5z"/></svg></i>
+          <h5>24/7 Power</h5>
+          <p>Consistent estate power infrastructure designed to keep homes and plans moving.</p>
+        </div>
+        <div class="card reveal" style="--d:.5s">
+          <i><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></i>
+          <h5>Modern Amenities</h5>
+          <p>Paved internal roads, proper drainage, street lighting, and planned green spaces.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="where" id="location">
+  <div class="wrap">
+    <h2 class="reveal">Where Is Primrose?</h2>
+    <div class="grid">
+      <div class="mapbox reveal zoom">
+        <img class="map" src="location.jpg.jpg" alt="Map showing Primerose Estate and nearby landmarks">
+      </div>
+      <div class="where-text">
+        <div class="reveal from-right">
+          <h4>Commercial &amp; Industrial Hubs</h4>
+          <ul>
+            <li>Lekki Deep Seaport</li>
+            <li>Dangote Refinery &amp; Fertilizer Plant</li>
+            <li>Dangote Jetty</li>
+          </ul>
+        </div>
+        <div class="reveal from-right" style="--d:.2s">
+          <h4>Leisure, Resorts &amp; Neighboring Estates</h4>
+          <ul>
+            <li>Eleko Beach &amp; Chaka Resort</li>
+            <li>La Campagne Tropicana &amp; Honeyland Beach Resort</li>
+            <li>Lekki Beach &amp; Golf Resort</li>
+            <li>Amen Estate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="reveal">Frequently Asked Questions</h2>
+    <p class="sub reveal" style="--d:.1s">Quick answers about Primerose Estate. Can't find yours? Message us and we will help.</p>
+    <div class="faq-list reveal" style="--d:.2s">
+      <details>
+        <summary>Where is Primerose Estate?</summary>
+        <p>Primerose Estate is in Ibeju-Lekki, Lagos, close to landmarks such as the Lekki Deep Seaport, the Dangote Refinery and Eleko Beach.</p>
+      </details>
+      <details>
+        <summary>How big are the plots?</summary>
+        <p>Each plot is 400 SQM.</p>
+      </details>
+      <details>
+        <summary>What title will I get?</summary>
+        <p>Plots come with a Deed of Assignment.</p>
+      </details>
+      <details>
+        <summary>Is the documentation really free?</summary>
+        <p>Yes. Documentation and dispatch are free.</p>
+      </details>
+      <details>
+        <summary>How much are the plots?</summary>
+        <p>The outright price is &#8358;25M. The mini estate price is &#8358;20M per plot. Please confirm the current price and terms with our team before you commit.</p>
+      </details>
+      <details>
+        <summary>Can I inspect the estate before I buy?</summary>
+        <p>Yes. We invite you to inspect the estate before you decide. Contact us to book an inspection.</p>
+      </details>
+      <details>
+        <summary>How do I buy a plot?</summary>
+        <p>Speak to our team on WhatsApp or by phone, inspect the estate, choose your plot and complete your documentation with us.</p>
+      </details>
+    </div>
+    <p class="more reveal">Still have a question? <a href="https://wa.me/2349155354748">Chat with us on WhatsApp</a></p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div class="reveal">
+        <div class="brand">Primerose<em>Estate</em></div>
+        <p class="tag">Your journey to better property ownership starts here.</p>
+        <div class="cta">
+          <h3>Ready to own a piece of Primerose Estate?</h3>
+          <a class="btn btn-blue" href="https://wa.me/2349155354748">Get A Plot</a>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <h6>Quick Links</h6>
+        <ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#location">Location</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div class="reveal" style="--d:.2s">
+        <h6>Services</h6>
+        <ul><li>Land Sales</li><li>Mini Estate Plots</li><li>Documentation</li></ul>
+      </div>
+      <div class="reveal" style="--d:.3s">
+        <h6>Contact Us</h6>
+        <ul>
+          <li><a href="https://wa.me/2349155354748">+234 915 535 4748</a></li>
+          <li><a href="mailto:primerosegroupestate@gmail.com">primerosegroupestate@gmail.com</a></li>
+          <li>Ibeju-Lekki, Lagos, Nigeria</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">&copy; 2026 Primerose Estate Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Float-in on scroll: adds .show when an element enters the viewport
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        io.unobserve(e.target); // animate once
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(el => io.observe(el));
+} else {
+  items.forEach(el => el.classList.add('show'));
+}
+</script>
+</body>
+</html>
